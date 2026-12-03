@@ -70,6 +70,25 @@
     </div>
 </div>
 
+
+<div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+        <div class="card-body">
+            <h5 class="card-title">Journey Feedback</h5>
+
+            <p class="card-text">
+                Rate your completed journeys and share your experience.
+            </p>
+
+            <a href="{{ route('commuter.feedback.index') }}"
+               class="btn btn-primary btn-sm">
+                Submit Feedback
+            </a>
+        </div>
+    </div>
+</div>
+
+
         <div class="col-md-4">
             <div class="card shadow-sm h-100">
                 <div class="card-body">

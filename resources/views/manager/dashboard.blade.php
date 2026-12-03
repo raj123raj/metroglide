@@ -86,7 +86,113 @@
             </a>
         </div>
     </div>
-</div>        
+</div>   
+
+
+<div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+        <div class="card-body">
+            <h5 class="card-title">Commuter Feedback</h5>
+
+            <p class="card-text">
+                View commuter ratings, comments and journey experiences.
+            </p>
+
+            <a href="{{ route('manager.feedback.index') }}"
+               class="btn btn-primary btn-sm">
+                View Feedback
+            </a>
+        </div>
+    </div>
+</div>
+
+{{-- Dashboard Summary --}}
+<h4 class="mb-3">System Overview</h4>
+
+<div class="row mb-4">
+
+    <div class="col-md-3 mb-3">
+        <div class="card border-primary h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Passengers</h6>
+                <h2>{{ $dashboardStats['passengers'] }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card border-info h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Drivers</h6>
+                <h2>{{ $dashboardStats['drivers'] }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card border-success h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Active Vehicles</h6>
+                <h2>{{ $dashboardStats['vehicles'] }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card border-warning h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Active Routes</h6>
+                <h2>{{ $dashboardStats['routes'] }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Total Bookings</h6>
+                <h2>{{ $dashboardStats['bookings'] }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Confirmed Bookings</h6>
+                <h2>{{ $dashboardStats['confirmedBookings'] }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Booking Revenue</h6>
+                <h2>₹{{ number_format($dashboardStats['revenue'], 2) }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h6 class="text-muted">Active Subscriptions</h6>
+                <h2>{{ $dashboardStats['subscriptions'] }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mb-4">
+    <a href="{{ route('manager.reports.index') }}"
+       class="btn btn-primary">
+        View Detailed Reports
+    </a>
+</div>
+
+
 
         <div class="col-md-4">
             <div class="card shadow-sm h-100">

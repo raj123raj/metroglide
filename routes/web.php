@@ -11,6 +11,9 @@ use App\Http\Controllers\Manager\ScheduleController;
 use App\Http\Controllers\Commuter\BookingController;
 use App\Http\Controllers\Manager\SubscriptionPlanController;
 use App\Http\Controllers\Commuter\SubscriptionController;
+use App\Http\Controllers\Commuter\FeedbackController as CommuterFeedbackController;
+use App\Http\Controllers\Manager\FeedbackController as ManagerFeedbackController;
+use App\Http\Controllers\Manager\ReportController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -47,6 +50,13 @@ Route::middleware(['auth', 'role:manager'])
         // Batch 8 - Subscription Plans
         Route::resource('subscription-plans', SubscriptionPlanController::class)
             ->except(['show']);
+
+        
+        Route::get('/feedback', [ManagerFeedbackController::class, 'index'])
+            ->name('feedback.index');
+
+        Route::get('/reports', [ReportController::class, 'index'])
+            ->name('reports.index');
     });
 
 Route::middleware(['auth', 'role:commuter'])
@@ -81,4 +91,11 @@ Route::middleware(['auth', 'role:commuter'])
         Route::get('/my-subscriptions',
             [SubscriptionController::class, 'mySubscriptions'])
             ->name('subscriptions.my');
+
+        
+        Route::get('/feedback', [CommuterFeedbackController::class, 'index'])
+            ->name('feedback.index');
+
+        Route::post('/feedback/{booking}', [CommuterFeedbackController::class, 'store'])
+            ->name('feedback.store');
     });
